@@ -1,0 +1,3 @@
+{
+  "0000_fresh_mandarin.sql": "CREATE TABLE \"issues\" (\n\t\"id\" integer PRIMARY KEY NOT NULL,\n\t\"title\" text NOT NULL,\n\t\"description\" text\n);\n"
+}
