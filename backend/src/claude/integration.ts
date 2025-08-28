@@ -30,7 +30,7 @@ const SessionSchema = z.object({
 })
 
 // Configuração
-const CLAUDE_BASE = '/Users/2a/.claude'
+const CLAUDE_BASE = '/root/.claude'
 const TODOS_DIR = path.join(CLAUDE_BASE, 'todos')
 const PROJECTS_DIR = path.join(CLAUDE_BASE, 'projects')
 
@@ -87,7 +87,7 @@ export class ClaudeIntegration {
         // Buscar nome customizado
         let customName = null
         try {
-          const customNamesPath = '/Users/2a/.claude/todos/tasks-manager-claude/document-names.json'
+          const customNamesPath = '/root/.claude/todos/tasks-manager-claude/document-names.json'
           const customNamesContent = await fs.readFile(customNamesPath, 'utf-8')
           const customNames = JSON.parse(customNamesContent)
           customName = customNames[sessionId] || null

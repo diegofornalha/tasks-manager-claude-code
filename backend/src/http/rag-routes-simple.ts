@@ -177,7 +177,7 @@ app.get('/sync-todos', async (c) => {
     const path = await import('path')
     
     // Diretório dos arquivos de todos
-    const todosDir = '/Users/2a/.claude/todos'
+    const todosDir = '/root/.claude/todos'
     
     // Não precisa mais remover, pois o addDocument agora verifica duplicatas automaticamente
     

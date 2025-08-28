@@ -84,9 +84,9 @@ stop_services() {
         kill $(lsof -t -i:3344) 2>/dev/null || true
     fi
     
-    if check_process 5173; then
-        echo "  Parando frontend (porta 5173)..."
-        kill $(lsof -t -i:5173) 2>/dev/null || true
+    if check_process 5678; then
+        echo "  Parando frontend (porta 5678)..."
+        kill $(lsof -t -i:5678) 2>/dev/null || true
     fi
     
     # Para processos node específicos do projeto
@@ -108,8 +108,8 @@ start_services() {
         exit 1
     fi
     
-    if check_process 5173; then
-        echo -e "${RED}❌ Frontend já está rodando na porta 5173${NC}"
+    if check_process 5678; then
+        echo -e "${RED}❌ Frontend já está rodando na porta 5678${NC}"
         echo "   Use './dev.sh restart' para reiniciar"
         exit 1
     fi
@@ -136,8 +136,8 @@ start_services() {
         echo -e "  ${RED}✗ Falha ao iniciar backend${NC}"
     fi
     
-    if check_process 5173; then
-        echo -e "  ${GREEN}✓ Frontend rodando em http://localhost:5173${NC}"
+    if check_process 5678; then
+        echo -e "  ${GREEN}✓ Frontend rodando em http://localhost:5678${NC}"
     else
         echo -e "  ${RED}✗ Falha ao iniciar frontend${NC}"
     fi
@@ -157,8 +157,8 @@ show_status() {
         echo -e "Backend:  ${RED}○ Parado${NC}"
     fi
     
-    if check_process 5173; then
-        echo -e "Frontend: ${GREEN}● Rodando${NC} (porta 5173)"
+    if check_process 5678; then
+        echo -e "Frontend: ${GREEN}● Rodando${NC} (porta 5678)"
     else
         echo -e "Frontend: ${RED}○ Parado${NC}"
     fi

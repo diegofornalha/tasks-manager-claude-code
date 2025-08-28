@@ -18,7 +18,7 @@ interface ClaudeResponse {
 
 export class ClaudeChatIntegration {
   private claudePath = process.env.CLAUDE_PATH || '/opt/homebrew/bin/claude';
-  private baseDir = process.env.CLAUDE_BASE_DIR || '/Users/2a/.claude';
+  private baseDir = process.env.CLAUDE_BASE_DIR || '/root/.claude';
   private projectsDir = path.join(this.baseDir, 'projects');
   private todosDir = path.join(this.baseDir, 'todos');
   

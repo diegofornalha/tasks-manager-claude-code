@@ -173,6 +173,6 @@ export class SimpleMCPClient extends EventEmitter {
 // Factory function for RAG MCP client
 export function createRAGClient(): SimpleMCPClient {
   return new SimpleMCPClient('/usr/bin/python3', [
-    '/Users/2a/.claude/mcp-rag-server/rag_server.py'
+    '/root/.claude/mcp-rag-server/rag_server.py'
   ]);
 }

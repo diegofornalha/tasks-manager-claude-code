@@ -5,8 +5,8 @@ import { join } from 'path';
 import { createReadStream } from 'fs';
 import { unlink } from 'fs/promises';
 
-const PROJECTS_BASE_DIR = '/Users/2a/.claude/projects';
-const CUSTOM_NAMES_FILE = '/Users/2a/.claude/todos/tasks-manager-claude/document-names.json';
+const PROJECTS_BASE_DIR = '/root/.claude/projects';
+const CUSTOM_NAMES_FILE = '/root/.claude/todos/tasks-manager-claude/document-names.json';
 
 // Interface para armazenar nomes customizados
 interface CustomNames {
@@ -68,7 +68,7 @@ export async function documentsRoutes(app: FastifyInstance) {
               
               try {
                 // Buscar qualquer arquivo que comece com o sessionId
-                const todosDir = '/Users/2a/.claude/todos';
+                const todosDir = '/root/.claude/todos';
                 const todosFiles = await readdir(todosDir);
                 const matchingFile = todosFiles.find(f => 
                   f.startsWith(sessionId) && f.endsWith('.json')
@@ -312,7 +312,7 @@ export async function documentsRoutes(app: FastifyInstance) {
       }
       
       // Excluir arquivo de todos associado se existir
-      const todosPath = `/Users/2a/.claude/todos/${sessionId}.json`;
+      const todosPath = `/root/.claude/todos/${sessionId}.json`;
       try {
         await stat(todosPath);
         await unlink(todosPath);

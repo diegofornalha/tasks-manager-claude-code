@@ -143,7 +143,7 @@ dev:
 	@echo "$(GREEN)✅ Projeto iniciado!$(NC)"
 	@echo ""
 	@echo "$(BLUE)URLs:$(NC)"
-	@echo "  Frontend: http://localhost:5173"
+	@echo "  Frontend: http://localhost:5678"
 	@echo "  Backend:  http://localhost:3344"
 	@echo "  API Docs: http://localhost:3344/docs"
 	@echo ""

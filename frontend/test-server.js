@@ -11,7 +11,7 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-const PORT = 5173;
+const PORT = 5678;
 app.listen(PORT, () => {
   console.log(`Frontend rodando em http://localhost:${PORT}`);
   console.log(`Acesse RAG Manager em: http://localhost:${PORT}/rag`);

@@ -10,6 +10,25 @@ import { claudeChatIntegration } from '../claude/claudechat-integration'
 const claude = new ClaudeIntegration()
 
 export async function claudeRoutes(app: FastifyInstance) {
+  // Rota alias para compatibilidade
+  app.get('/sessions', async (request, reply) => {
+    try {
+      const sessions = await claude.getAllSessions()
+      
+      return reply.send({
+        success: true,
+        count: sessions.length,
+        sessions
+      })
+    } catch (error) {
+      console.error('Erro ao buscar sessões:', error)
+      return reply.status(500).send({
+        success: false,
+        error: 'Erro ao buscar sessões'
+      })
+    }
+  })
+
   // Listar todas as sessões
   app.get('/claude-sessions', async (request, reply) => {
     try {

@@ -12,7 +12,7 @@ import { eq } from 'drizzle-orm'
 const execAsync = promisify(exec)
 
 export class MCPRAGIntegration {
-  private mcpServerPath = '/Users/2a/.claude/mcp-rag-server/server.py'
+  private mcpServerPath = '/root/.claude/mcp-rag-server/server.py'
   
   /**
    * Dispara indexação de uma URL via MCP
@@ -39,7 +39,7 @@ export class MCPRAGIntegration {
       const command = `python3 -c "
 import asyncio
 import sys
-sys.path.append('/Users/2a/.claude/mcp-rag-server')
+sys.path.append('/root/.claude/mcp-rag-server')
 from webfetch_integration import WebFetchRAGIntegration
 from server import RAGIndex
 from pathlib import Path
@@ -124,7 +124,7 @@ asyncio.run(index_url())
 import asyncio
 import json
 import sys
-sys.path.append('/Users/2a/.claude/mcp-rag-server')
+sys.path.append('/root/.claude/mcp-rag-server')
 from server import RAGIndex
 from pathlib import Path
 

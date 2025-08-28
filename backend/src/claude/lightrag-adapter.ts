@@ -216,7 +216,7 @@ export class LightRAGAdapter {
    */
   async indexAllSessions(progressCallback?: (current: number, total: number) => void) {
     try {
-      const TODOS_DIR = '/Users/2a/.claude/todos'
+      const TODOS_DIR = '/root/.claude/todos'
       const todoFiles = await fs.readdir(TODOS_DIR)
       const jsonFiles = todoFiles.filter(f => f.endsWith('.json'))
       

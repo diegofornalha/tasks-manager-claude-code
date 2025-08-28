@@ -11,7 +11,7 @@ interface ClaudeResponse {
 
 export class SimpleClaudeService {
   private claudePath = '/opt/homebrew/bin/claude';
-  private todosDir = '/Users/2a/.claude/todos';
+  private todosDir = '/root/.claude/todos';
 
   async createMissionTasks(missionId: string, prompt: string): Promise<ClaudeResponse> {
     return new Promise((resolve) => {
